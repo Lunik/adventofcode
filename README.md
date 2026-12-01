@@ -32,7 +32,7 @@ make test
 ```
 or
 ```shell
-make test-2021
+make test-2024
 ```
 
 ### lint

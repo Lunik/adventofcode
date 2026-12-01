@@ -1,11 +1,9 @@
-
 name: "Tests"
 
 on:
   push:
     branches: [ master ]
   pull_request:
-    # The branches below must be a subset of the branches above
     branches: [ master ]
 
 jobs:
@@ -15,21 +13,21 @@ jobs:
     permissions:
       contents: read
 
-    strategy:
-      fail-fast: false
-
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v2
+      uses: actions/checkout@v4
 
     - name: Setup Python
-      uses: actions/setup-python@v2.3.1
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.13"
+        cache: pip
 
     - name: Install requirements
       run: make install
 
     - name: Lint
-      run: make lint || /bin/true
+      run: make lint
 
     - name: Launch tests
       run: make test

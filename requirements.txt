@@ -1,7 +1,5 @@
 numpy
-
 pytest
 pytest-xdist
 pytest-html
-
 pylint
