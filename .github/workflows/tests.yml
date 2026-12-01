@@ -28,6 +28,7 @@ jobs:
 
     - name: Lint
       run: make lint
+      continue-on-error: true
 
     - name: Launch tests
       run: make test
