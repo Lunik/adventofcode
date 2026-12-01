@@ -45,7 +45,7 @@ lint:
 	PYTHONPATH="${_PYTHONPATH}:${PYTHONPATH}" ${PYLINT} ${PYLINT_OPTS} "${PROJECT_NAME}"
 
 ${TEST_TARGETS}: test-%:
-	${PYTEST} ${PYTEST_OPTS} --html="${HTML_REPORT_PATH}/report-$*.html" "${PROJECT_NAME}/tests/y$*"
+	${PYTEST} ${PYTEST_OPTS} --html="${HTML_REPORT_PATH}/report-$*.html" "${PROJECT_NAME}/tests/y$*" || [ $$? -eq 5 ] # exit 5 = no tests collected
 
 # Scaffold a day from the y0000/d00 template: make new YEAR=2026 DAY=1
 new:
