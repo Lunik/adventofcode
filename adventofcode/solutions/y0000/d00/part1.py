@@ -4,12 +4,8 @@ import pstats
 
 
 def parse(file):
-    data = []
-
     for line in file:
-        data.append(line.strip("\n"))
-
-    return data
+        yield line.strip("\n")
 
 
 def main():

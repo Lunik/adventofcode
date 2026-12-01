@@ -17,7 +17,7 @@ PYTEST_OPTS = --durations=0 -v -n 4 --color=yes
 YEARS = $(patsubst ${PROJECT_NAME}/tests/y%,%,$(wildcard ${PROJECT_NAME}/tests/y2*))
 TEST_TARGETS = $(addprefix test-,${YEARS})
 
-.PHONY: install env all render test lint new ${TEST_TARGETS}
+.PHONY: install env all render test lint new run ${TEST_TARGETS}
 
 install: env
 	${VENV_PY} -m pip install -r "${REQUIREMENTS}"
@@ -59,3 +59,8 @@ new:
 	done; \
 	sed "s/y0000\.d00/y${YEAR}.d$$d/g" "${PROJECT_NAME}/tests/y0000/d00/test_y0000_d00.py" > "$$t/test_y${YEAR}_d$$d.py"; \
 	echo "created $$s and $$t"
+
+# Run one solution with profiler: make run YEAR=2023 DAY=2 PART=1
+run:
+	@test -n "${YEAR}" -a -n "${DAY}" -a -n "${PART}" || { echo "usage: make run YEAR=2026 DAY=1 PART=1"; exit 1; }
+	@PYTHONPATH="${_PYTHONPATH}:${PYTHONPATH}" ${VENV_PY} "${PROJECT_NAME}/solutions/y${YEAR}/d$$(printf '%02d' ${DAY})/part${PART}.py"
