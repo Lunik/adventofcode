@@ -35,7 +35,7 @@ render:
 	for report in $$(cd "${HTML_REPORT_PATH}" && ls | grep '^report'); do \
 		links="$$links    <li><a href=\"$$report\">$$report</a></li>\n"; \
 	done; \
-	awk -v links="$$links" '/<\/ul>/ { printf "%b", links } { print }' \
+	awk -v links="$$links" '/<\/ul>/ { printf "%s", links } { print }' \
 		"${PROJECT_NAME}/${HTML_STATIC_PATH}/index.html" > "${HTML_REPORT_PATH}/index.html"
 	echo open "${HTML_REPORT_PATH}/index.html"
 
